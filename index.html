@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Solar Plant Work Permit</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+}
+.section {
+  display: none;
+  margin-left: 20px;
+  border-left: 3px solid #999;
+  padding-left: 15px;
+}
+h3 {
+  background: #f2f2f2;
+  padding: 6px;
+}
+button {
+  padding: 8px 16px;
+  margin: 5px;
+  cursor: pointer;
+}
+</style>
+
+<script>
+/* SHOW / HIDE SECTIONS */
+function toggleSection(checkbox, sectionId) {
+  document.getElementById(sectionId).style.display =
+    checkbox.checked ? "block" : "none";
+}
+
+/* SUBMIT BUTTON ENABLE CHECK */
+function checkForm() {
+  let name = document.getElementById("engineerName").value;
+  let email = document.getElementById("email").value;
+  let date = document.getElementById("workDate").value;
+  let declaration = document.getElementById("declaration").checked;
+
+  document.getElementById("submitBtn").disabled =
+    !(name && email && date && declaration);
+}
+
+/* CLEAR FORM */
+function clearForm() {
+  document.getElementById("workPermitForm").reset();
+  document.getElementById("submitBtn").disabled = true;
+
+  document.getElementById("civil").style.display = "none";
+  document.getElementById("mechanical").style.display = "none";
+  document.getElementById("electrical").style.display = "none";
+}
+</script>
+
+</head>
+
+<body>
+
+<form id="workPermitForm" method="POST"
+action="https://script.google.com/macros/s/AKfycbw2fhagx2lH0VtUuJDrvEnFs_Uf_0AUcy8s_H8HInt0GddqQXtgJQ82Cuy_M7A1cqUtnw/exec"
+oninput="checkForm()">
+
+<h2>Work Permit Application</h2>
+
+<!------------- SOLARSURE DETAILS ------------->
+
+<h3>Solarsure Team Member Details</h3>
+
+Site Engineer Name:<br>
+<input type="text" id="engineerName" name="engineerName"><br><br>
+
+Email ID:<br>
+<input type="email" id="email" name="email"><br><br>
+
+<!------------- VENDOR DETAILS ------------->
+
+<h3>Vendor / Contractor Details</h3>
+
+Vendor Name:<br>
+<input type="text" name="vendor"><br><br>
+
+Supervisor Name:<br>
+<input type="text" name="supervisor"><br><br>
+
+Mobile Number:<br>
+<input type="text" name="mobile"><br><br>
+
+Site Location:<br>
+<input type="text" name="location"><br><br>
+
+Work Date:<br>
+<input type="date" id="workDate" name="workDate"><br><br>
+
+<!------------- PERMIT TYPE ------------->
+
+<h3>Work Permit Type</h3>
+
+<input type="checkbox" onclick="toggleSection(this,'civil')"> Civil Work <br>
+<input type="checkbox" onclick="toggleSection(this,'mechanical')"> Mechanical Work <br>
+<input type="checkbox" onclick="toggleSection(this,'electrical')"> Electrical Work <br>
+
+<!------------- CIVIL ------------->
+
+<div id="civil" class="section">
+<h4>Civil Work Details</h4>
+<input type="checkbox" name="civil[]" value="Control Room"> Control Room Civil Work <br>
+<input type="checkbox" name="civil[]" value="Foundation"> Transformer / Inverter Foundation <br>
+<input type="checkbox" name="civil[]" value="Trench"> Cable Trench / Backfilling <br>
+</div>
+
+<!------------- MECHANICAL ------------->
+
+<div id="mechanical" class="section">
+<h4>Mechanical Work Details</h4>
+<input type="checkbox" name="mechanical[]" value="Structure"> MMS Structure Installation <br>
+<input type="checkbox" name="mechanical[]" value="Modules"> Module Mounting <br>
+</div>
+
+<!------------- ELECTRICAL ------------->
+
+<div id="electrical" class="section">
+<h4>Electrical Work Details</h4>
+<input type="checkbox" name="electrical[]" value="DC"> DC Cable / String Work <br>
+<input type="checkbox" name="electrical[]" value="AC"> AC Cable / Panel Work <br>
+</div>
+
+<!------------- PPE ------------->
+
+<h3>PPE Checklist</h3>
+<input type="checkbox"> Safety Helmet <br>
+<input type="checkbox"> Safety Shoes <br>
+<input type="checkbox"> Hand Gloves <br>
+
+<!------------- DECLARATION ------------->
+
+<h3>Declaration</h3>
+<input type="checkbox" id="declaration">
+I confirm that all works will be executed as per safety rules.
+
+<br><br>
+
+<button type="submit" id="submitBtn" disabled>Submit</button>
+<button type="button" onclick="clearForm()">Clear Form</button>
+
+</form>
+
+</body>
+</html>
